@@ -331,7 +331,7 @@ body::before {
       </div>
       <h2 class="intro-title">For <span id="intro-to">you</span></h2>
       <p class="intro-sub">I made this just for you.</p>
-      <button id="open-gift" class="open-btn" type="button">Open your gift</button>
+      <button id="open-gift" class="open-btn" type="button" onclick="window.__openGiftNow && window.__openGiftNow()">Open your gift</button>
     </div>
   </div>
 
@@ -397,6 +397,7 @@ body::before {
         if (intro) intro.classList.add("hidden");
         startMusic();
       }
+      window.__openGiftNow = openGift;
 
       if (openBtn) openBtn.addEventListener("click", openGift);
       if (musicBtn) musicBtn.addEventListener("click", function () { openGift(); });
