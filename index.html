@@ -356,6 +356,52 @@ body::before {
     </svg>
   </button>
   <p class="music-hint" id="music-hint">tap for music</p>
+
+  <script>
+    (function () {
+      var gift = window.GIFT || {};
+      var to = gift.to || "My Love";
+      function setText(id, v) { var el = document.getElementById(id); if (el && v != null) el.textContent = v; }
+      setText("intro-to", to);
+      setText("to-name", to);
+      setText("headline", gift.headline || "This is for you");
+      setText("message-text", gift.message || "");
+      setText("message-from", gift.from || "");
+      document.title = to ? "For " + to : "A Little Gift For You";
+
+      var intro = document.getElementById("intro");
+      var openBtn = document.getElementById("open-gift");
+      var musicBtn = document.getElementById("play-music");
+      var hint = document.getElementById("music-hint");
+
+      function startMusic() {
+        if (window.__giftAudioStarted) return;
+        window.__giftAudioStarted = true;
+        var src = (gift.song && String(gift.song).trim()) || "";
+        if (src) {
+          try {
+            var audio = new Audio(src);
+            audio.loop = true;
+            audio.volume = 0.6;
+            audio.preload = "auto";
+            window.__giftPlainAudio = audio;
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () { /* autoplay blocked or decode issue */ });
+          } catch (e) { /* ignore */ }
+        }
+        if (musicBtn) { musicBtn.disabled = true; musicBtn.style.opacity = "0"; musicBtn.style.pointerEvents = "none"; }
+        if (hint) hint.classList.add("hidden");
+      }
+
+      function openGift() {
+        if (intro) intro.classList.add("hidden");
+        startMusic();
+      }
+
+      if (openBtn) openBtn.addEventListener("click", openGift);
+      if (musicBtn) musicBtn.addEventListener("click", function () { openGift(); });
+    })();
+  </script>
   <script type="x-shader/x-vertex" id="vertexShader">
       #define M_PI 3.1415926535897932384626433832795
     uniform float uTime;
